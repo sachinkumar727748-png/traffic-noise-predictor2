@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Traffic Noise Prediction System</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #134e4a, #86efac);
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 40px;
+            background: white;
+        }
+
+        .header img {
+            height: 80px;
+        }
+
+        .header-text {
+            font-size: 22px;
+            font-weight: bold;
+            color: #14532d;
+            text-align: right;
+        }
+
+        .container {
+            width: 70%;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #166534;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #14532d;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto;
+        }
+
+        button:hover {
+            background: #166534;
+        }
+
+        .results {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            margin-top: 40px;
+            font-size: 15px;
+        }
+
+        .footer h3 {
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== HEADER SECTION ===== -->
+<div class="header">
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="MNNIT Logo">
+    <div class="header-text">
+        Motilal Nehru National Institute of Technology, Allahabad
+    </div>
+</div>
+
+<!-- ===== MAIN CONTAINER ===== -->
+<div class="container">
+
+    <h1>Traffic Noise Prediction System</h1>
+
+    <form method="POST">
+        2W:
+        <input type="number" name="two_w" required>
+
+        3W:
+        <input type="number" name="three_w" required>
+
+        Car / LMV:
+        <input type="number" name="car" required>
+
+        Bus / Truck:
+        <input type="number" name="bus" required>
+
+        Tractor:
+        <input type="number" name="tractor" required>
+
+        <button type="submit">🔍 Calculate</button>
+    </form>
+
+    {% if leq_A %}
+    <div class="results">
+        <h3>Prediction Results</h3>
+
+        <p><b>Leq(A):</b> {{ leq_A }} dB</p>
+        <p><b>Leq(C):</b> {{ leq_C }} dB</p>
+        <p><b>PCU:</b> {{ pcu }}</p>
+        <p><b>PCNU (A × PCU):</b> {{ pcnu_A }}</p>
+        <p><b>PCNU (C × PCU):</b> {{ pcnu_C }}</p>
+    </div>
+    {% endif %}
+
+</div>
+
+<!-- ===== FOOTER PROJECT DETAILS ===== -->
+<div class="footer">
+    <h3>Prediction of Urban Traffic Noise Levels Using Vehicular Flow Characteristics and ANN-Based PCU–PCNU Modelling</h3>
+    <p><b>BY:- Sachin Kumar (2024EN14)</b></p>
+    <p>Environmental Engineering</p>
+    <p>Civil Engineering Department</p>
+    <p>Contact: Sachinkumar727748@gmail.com</p>
+    <p><b>Under Guidance of :- Prof. R C Vaishya</b></p>
+    <p>MNNIT Allahabad</p>
+</div>
+
+</body>
+</html>
